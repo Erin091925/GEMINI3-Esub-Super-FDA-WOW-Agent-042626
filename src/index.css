@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --primary: #ff85a2; /* Sakura Pink */
+    --secondary: #ffccd5; /* Soft Petal */
+    --bg: #fff5f7; 
+    --text: #4a2c34;
+    --card: #ffffff;
+    --accent: #ff4d6d;
+    --sidebar: #ffeef2;
+    --border: #ffd1dc;
+  }
+  
+  .dark {
+    --bg: #1a1012;
+    --text: #ffeef2;
+    --card: #2d1b1f;
+    --sidebar: #3d252a;
+    --border: #4d2f35;
+    color-scheme: dark;
+  }
+
+  * {
+    font-family: 'PingFang TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif;
+  }
+}
+
+body {
+  @apply transition-colors duration-300;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.prose h1, .prose h2, .prose h3 {
+  @apply font-black tracking-tight;
+  color: var(--text);
+}
+
+.prose p {
+  @apply leading-relaxed opacity-80;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  @apply rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary);
+}
+
